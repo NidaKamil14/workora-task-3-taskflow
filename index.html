@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow | Your daily journal</title>
+  <meta name="description" content="TaskFlow is a journal-inspired task board. Add, edit, complete and filter tasks saved in your browser.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <main class="board">
+    <div class="appearance">
+      <button type="button" id="appearance-toggle" class="icon-button"
+        aria-label="Customize appearance" aria-expanded="false" aria-controls="appearance-panel">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+          stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 1.2-2.4 1.5 1.5 0 0 1 1.2-2.4h1.6A3.5 3.5 0 0 0 21 12a9 9 0 0 0-9-9Z"/>
+          <circle cx="7.5" cy="11" r=".8"/><circle cx="10" cy="7.5" r=".8"/>
+          <circle cx="14" cy="7.5" r=".8"/><circle cx="17" cy="10" r=".8"/>
+        </svg>
+      </button>
+      <section id="appearance-panel" class="appearance-panel" aria-labelledby="appearance-heading" hidden>
+        <h2 id="appearance-heading">Customize your page</h2>
+        <div id="background-presets" class="swatches" role="group" aria-label="Background colors"></div>
+        <label class="color-field" for="custom-background">
+          Custom color
+          <input type="color" id="custom-background" value="#f3e9d7">
+        </label>
+        <label class="wallpaper-field" for="wallpaper-file">Upload wallpaper</label>
+        <input type="file" id="wallpaper-file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
+        <div id="wallpaper-settings" hidden>
+          <label for="wallpaper-opacity">Wallpaper opacity</label>
+          <input type="range" id="wallpaper-opacity" min="0.1" max="1" step="0.05" value="0.35">
+          <label for="wallpaper-blur">Wallpaper blur</label>
+          <input type="range" id="wallpaper-blur" min="0" max="12" step="1" value="0">
+        </div>
+        <button type="button" id="reset-appearance" class="link-button">Reset appearance</button>
+        <p id="appearance-status" class="appearance-status" role="status"></p>
+      </section>
+    </div>
+    <header class="board-head">
+      <h1>TaskFlow</h1>
+      <p class="tagline">Plan your day, one page at a time.</p>
+      <p class="today" id="today">Today</p>
+      <p id="progress" class="progress">0 of 0 tasks completed</p>
+    </header>
+
+    <form id="new-task" class="new-task">
+      <label for="task-text" class="visually-hidden">New task</label>
+      <div class="new-task-row">
+        <input id="task-text" name="text" type="text" required maxlength="120" autocomplete="off"
+          placeholder="What shall we accomplish today?">
+        <button type="submit">Add Task</button>
+      </div>
+    </form>
+    <p id="status" class="status" role="status"></p>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" data-filter="done" aria-pressed="false">Done</button>
+    </div>
+    <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+    <p id="empty" class="empty"></p>
+    <footer class="board-foot">
+      <p id="count"></p>
+      <button type="button" id="clear-done" class="link-button" hidden>Clear done</button>
+    </footer>
+  </main>
+  <p class="made-up">Your tasks are saved in this browser.</p>
+  <p id="todo-note" class="todo-note" hidden></p>
+</body>
+</html>
