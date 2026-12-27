@@ -2,42 +2,83 @@
 
 > Plan your day, one page at a time.
 
-TaskFlow is a journal-inspired task board built with HTML, CSS, and plain JavaScript for Workora Web Development Task 3.
+TaskFlow is a journal-inspired task management board built with HTML, CSS, and vanilla JavaScript as part of Workora Web Development Task 3.
+
+Designed to make everyday planning feel a little more personal, it combines practical task management with a cozy, customizable workspace.
 
 ![TaskFlow desktop journal with three sample tasks](screenshot.png)
 
 [Mobile preview](screenshot-mobile.png) · [Official check results](screenshot-checks.png)
 
-## Features
+## ✨ Features
 
-- Add tasks with Enter or **Add Task**, edit them in place, mark them complete or reopen them, and delete them individually or with **Clear done**.
-- Filter by **All**, **Active**, or **Done**. The address keeps the current filter through refresh and browser navigation.
-- See overall progress and tasks remaining across the whole board.
-- Customize the background color and wallpaper, including opacity and blur.
-- Use native controls and visible focus from the keyboard. Enter saves an inline edit and Escape cancels it.
+- **Task Management:** Add tasks using Enter or the Add Task button, edit them inline, mark them complete, reopen them, and delete them individually.
+- **Task Filtering:** Switch between All, Active, and Done tasks. Your selected filter is preserved through refreshes and browser navigation.
+- **Progress Tracking:** View overall completion progress and the number of tasks remaining.
+- **Clear Completed:** Remove all completed tasks with a single action.
+- **Personalized Appearance:** Customize the background with preset colors or your own color, upload wallpapers, and adjust opacity and blur.
+- **Keyboard Accessibility:** Use keyboard-friendly controls, visible focus indicators, Enter to save edits, and Escape to cancel.
 
-## Running locally
+## 🛠️ Built With
 
-From this folder, use Node.js 20 or newer. There are no packages to install.
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser localStorage
+
+## 🚀 Running Locally
+
+Requirements: Node.js 20 or newer. No additional packages are required.
+
+Start the local development server:
 
 ```sh
 node serve.mjs
 ```
 
-Open [http://localhost:8080](http://localhost:8080/). In a second terminal, run:
+Open [http://localhost:8080](http://localhost:8080/).
+
+To run the official checker in a separate terminal:
 
 ```sh
 node check.mjs
 ```
 
-## How tasks are saved
+## 💾 How Tasks Are Saved
 
-TaskFlow stores task data as JSON in this browser under `day-board.tasks`. Appearance settings are saved separately. If saved task data is malformed, the board starts with an empty list or keeps the valid entries it can read. If the browser refuses to save, the board keeps the current change in memory and tells you it will be lost on refresh.
+TaskFlow stores task data as JSON in the browser using the `day-board.tasks` localStorage key. Appearance preferences are stored separately.
 
-## Verification
+The application handles malformed saved data and unavailable browser storage gracefully. If saving is blocked, the current session continues while the user is informed that changes may not persist after refresh.
 
-The official checker passed **26 of 26**. Chrome checks covered task actions, keyboard editing and focus, filter history, refresh persistence, malformed storage, blocked writes, and wallpaper controls. The layout was checked at 320, 375, and 1280 pixels wide.
+Data is stored locally in the current browser and is independent of the original React/Supabase TaskFlow project.
 
-## Implementation notes
+## 🧪 Testing & Verification
 
-Pure functions in `tasks.js` change task data, `storage.js` handles persistence, and `main.js` redraws the board from that data. The list uses native controls and renders task names as text, so content entered as a task displays as literal text.
+**Official Workora checker: 26/26 checks passed.**
+
+Additional Chrome testing covered:
+
+- Task creation, editing, completion, reopening, and deletion.
+- Keyboard editing, focus management, and accessibility.
+- Filter history and refresh persistence.
+- Malformed storage and blocked storage writes.
+- Wallpaper upload and appearance controls.
+- Responsive layouts at 320px, 375px, and 1280px.
+
+## ⚙️ Implementation Notes
+
+The project follows a modular JavaScript structure:
+
+- `tasks.js` – Pure functions for task operations and filtering.
+- `storage.js` – Browser storage and data validation.
+- `main.js` – DOM interactions, event handling, and rendering.
+
+Task content is rendered as text rather than interpreted as HTML, helping keep user-entered content safe.
+
+## 📚 About
+
+Built for **Workora Web Development Task 3**, with a focus on JavaScript fundamentals, DOM manipulation, event handling, browser storage, and responsive web development.
+
+---
+
+Made with ☕ and a little love for organized days.
